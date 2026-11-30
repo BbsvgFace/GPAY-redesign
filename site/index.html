@@ -127,8 +127,8 @@ blockquote cite{font-style:normal;font-size:13px;color:var(--ink2)}
 /* brief, objectives, double diamond */
 .brief{font-size:clamp(22px,2.6vw,31px);line-height:1.42;letter-spacing:-.018em;color:var(--ink);font-weight:400;max-width:34ch;margin:0}
 .brief b{font-weight:600}.brief .gpword{color:#188038}
-.objs{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;counter-reset:o}
-.objs li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.objs{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;counter-reset:o}
+.objs li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}.objs li:last-child{border-bottom:1px solid var(--line)}
 .objs .on{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:#fff;background:var(--gB)}
 .objs li:nth-child(2) .on{background:var(--gR)}.objs li:nth-child(3) .on{background:var(--gY);color:var(--ink)}.objs li:nth-child(4) .on{background:var(--gG)}.objs li:nth-child(5) .on{background:var(--ink)}
 .objs p{margin:4px 0 0;color:var(--ink2);max-width:none}.objs b{color:var(--ink);font-weight:600}
