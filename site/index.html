@@ -99,7 +99,7 @@ figcaption{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
 @keyframes bob{0%{transform:translateY(0) rotate(var(--r0,0deg))}100%{transform:translateY(-16px) rotate(calc(var(--r0,0deg) + 6deg))}}
 @media (prefers-reduced-motion:reduce){.float{animation:none}}
 @media(max-width:760px){.hero .float{opacity:.5}.hero .f-hide{display:none}}@media(max-width:600px){.hero .float,.act .float{display:none}}
-.meta-sec{padding:0;margin-top:clamp(-56px,-3.5vw,-16px);position:relative;z-index:3}
+.meta-sec{padding:0 0 clamp(56px,7vw,96px);margin-top:clamp(-56px,-3.5vw,-16px);position:relative;z-index:3}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .meta div{padding:22px 22px 26px}
 .meta div:first-child{padding-left:0}.meta div:last-child{padding-right:0}
