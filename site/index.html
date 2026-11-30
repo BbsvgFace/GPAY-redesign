@@ -112,6 +112,12 @@ figcaption{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
 .ratrow small{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:8px}
 .ratrow h4{margin:0}.ratrow p{margin:0}
 @media(max-width:700px){.ratrow{grid-template-columns:1fr;gap:8px;padding:20px 0}}
+.mrow{display:flex;gap:12px;align-items:stretch;margin-top:22px}
+.mrow .mpill{flex:1;margin:0}
+.mjump{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s}
+.mjump:hover{transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(14,16,20,.5)}
+.mjump span{transition:transform .2s}.mjump:hover span{transform:translateY(2px)}
+@media(max-width:760px){.mrow{flex-direction:column}.mjump{justify-content:center;padding:14px 24px}}
 .mpill{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:12px 18px 12px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;transition:border-color .2s,box-shadow .2s,transform .2s}
 .mpill:hover{border-color:var(--gG);box-shadow:0 8px 24px -12px rgba(32,33,36,.25);transform:translateY(-1px)}
 .mpill .mi{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lG);color:var(--dG);display:grid;place-items:center}
@@ -829,7 +835,7 @@ footer a{font:500 15px/1 var(--H);text-decoration:none}
 <div><small>Tools</small><b>Figma, FigJam</b></div>
 <div><small>Outcome</small><b>A redesign prototype covering favourites, widgets, group payments and debt recording</b></div>
 </div>
-<a class="mpill" href="#testing"><span class="mi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="mt"><b>About 46% less time</b> to make a payment on the redesign, across three test sessions</span><span class="ma" aria-hidden="true">↗</span></a>
+<div class="mrow"><a class="mpill" href="#testing"><span class="mi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="mt"><b>About 46% less time</b> to make a payment on the redesign, across three test sessions</span><span class="ma" aria-hidden="true">↗</span></a><a class="mjump" href="#redesign">Jump to the solution <span aria-hidden="true">↓</span></a></div>
 </div></section>
 
 
