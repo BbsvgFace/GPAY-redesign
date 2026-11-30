@@ -342,8 +342,8 @@ blockquote cite{font-style:normal;font-size:13px;color:var(--ink2)}
 .mm .ln.b{stroke:#1e88e5}.mm .ln.y{stroke:#fbbc04}
 .mm .nd{cursor:pointer}
 .mm .nd circle{fill:#1e88e5;transition:r .2s}
-.mm .nd text{font-family:var(--F);fill:#0E1014;transition:opacity .2s,font-weight .2s}
-.mm .ql{font-family:var(--F);font-size:12px;fill:#9AA0AE;transition:opacity .2s}
+.mm .nd text{font-family:var(--F);fill:#0E1014;transition:opacity .2s,font-weight .2s;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.mm .ql{font-family:var(--F);font-size:12px;fill:#9AA0AE;transition:opacity .2s;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .mm.f .ln,.mm.f .nd,.mm.f .ql{opacity:.12}
 .mm.f .on{opacity:1}.mm.f .ln.on{stroke-width:4}.mm.f .nd.on text{font-weight:700}.mm.f .ql.on{fill:#5b4300;font-weight:600}
 .ia text{font-family:var(--H)}
@@ -940,7 +940,7 @@ footer a{font:500 15px/1 var(--H);text-decoration:none}
 <div class="scam" role="tablist" aria-label="SCAMPER" id="scam"></div><div class="panel scbody" id="scBody" role="tabpanel"></div></div>
 <figure class="sub"><img src="a/photo_testing.webp" width="752" height="412" alt="The team sitting around a table discussing ideas, phones and a tablet in hand" loading="lazy" style="border-radius:28px;width:100%"><figcaption>The team talking through ideas before anything went on paper.</figcaption></figure>
 <div class="sub"><h3>Mind mapping</h3><p>For the initial phase of our planning, we sat down and used techniques such as mind mapping and narratives to come up with solutions and ideas. While the problems we addressed are initially obvious, we went a step ahead to come up with novel ideas to solve these problems while maintaining the sanctity of the app ecosystem.</p>
-<div class="mm" id="mm"><div class="mmq" id="mmq" role="group" aria-label="Questions from the mind map"></div><svg id="mmSvg" viewBox="-10 -20 1450 760" role="img" aria-label="Mind map connecting Payments and Google Pay"></svg><p class="note" id="mmNote" style="margin:10px 0 0;max-width:none">Hover or tap a word to see what it connects to. Pick a question to follow the idea behind it.</p></div></div>
+<div class="mm" id="mm"><div class="mmq" id="mmq" role="group" aria-label="Questions from the mind map"></div><svg id="mmSvg" viewBox="-150 -30 1720 790" role="img" aria-label="Mind map connecting Payments and Google Pay"></svg><p class="note" id="mmNote" style="margin:10px 0 0;max-width:none">Hover or tap a word to see what it connects to. Pick a question to follow the idea behind it.</p></div></div>
 </div></section>
 
 <section class="sec alt"><div class="wrap">
@@ -1234,7 +1234,13 @@ let g='';
 B.forEach(([a,b])=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);g+=`<line class="ln b" data-a="${a}" data-b="${b}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`});
 Y.forEach(([a,b,q])=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);g+=`<line class="ln y" data-a="${a}" data-b="${b}" data-q="${q}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`});
 Q.forEach((t,i)=>{const e=Y.find(y=>y[2]===i)||[];let [a,b]=i===3?["Payments","Flash"]:[e[0],e[1]];const [x1,y1]=pt(a),[x2,y2]=pt(b);let ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;const mx=(x1+x2)/2,my=(y1+y2)/2;g+=`<text class="ql" data-q="${i}" x="${mx}" y="${my-8}" text-anchor="middle" transform="rotate(${ang} ${mx} ${my})">${t}</text>`});
-Object.entries(W).forEach(([k,[x,y,f]])=>{const [cx,cy]=pt(k);g+=`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${k.trim()}"><circle cx="${cx}" cy="${cy}" r="${f?6:4.5}"/><text x="${x}" y="${y}" text-anchor="middle" font-size="${f?30:20}" font-weight="${f?600:400}">${k.trim()}</text></g>`});
+const ALL=[...B,...Y.map(e=>[e[0],e[1]])];
+Object.entries(W).forEach(([k,[x,y,f]])=>{const [cx,cy]=pt(k);let vx=0,vy=0;
+ ALL.forEach(([a,b])=>{if(a!==k&&b!==k)return;const o=a===k?b:a,[ox,oy]=pt(o);const d=Math.hypot(ox-cx,oy-cy)||1;vx+=(ox-cx)/d;vy+=(oy-cy)/d});
+ let ux=-vx,uy=-vy;const m=Math.hypot(ux,uy);if(m<.2){ux=0;uy=-1}else{ux/=m;uy/=m}
+ const fs=f?30:20,off=f?16:11,lx=cx+ux*off,ly=cy+uy*off;
+ const anc=ux>.45?'start':ux<-.45?'end':'middle';const ty=uy<-.45?ly-4:uy>.45?ly+fs*.8:ly+fs*.35;
+ g+=`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${k.trim()}"><circle cx="${cx}" cy="${cy}" r="${f?6:4.5}"/><text x="${lx}" y="${ty}" text-anchor="${anc}" font-size="${fs}" font-weight="${f?600:400}">${k.trim()}</text></g>`});
 svg.innerHTML=g;
 const clear=()=>{wrap.classList.remove('f');svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'))};
 const focusNode=k=>{clear();wrap.classList.add('f');const on=new Set([k]);svg.querySelectorAll('.ln').forEach(l=>{if(l.dataset.a===k||l.dataset.b===k){l.classList.add('on');on.add(l.dataset.a);on.add(l.dataset.b);if(l.dataset.q>=0)svg.querySelector(`.ql[data-q="${l.dataset.q}"]`)?.classList.add('on')}});svg.querySelectorAll('.nd').forEach(n=>n.classList.toggle('on',on.has(n.dataset.k)))};
