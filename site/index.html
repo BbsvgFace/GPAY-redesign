@@ -962,7 +962,7 @@ footer a{font:500 15px/1 var(--H);text-decoration:none}
 <div class="scam" role="tablist" aria-label="SCAMPER" id="scam"></div><div class="panel scbody" id="scBody" role="tabpanel"></div></div>
 <figure class="sub"><img src="a/photo_testing.webp" width="752" height="412" alt="The team sitting around a table discussing ideas, phones and a tablet in hand" loading="lazy" style="border-radius:28px;width:100%"><figcaption>The team talking through ideas before anything went on paper.</figcaption></figure>
 <div class="sub"><h3>Mind mapping</h3><p>For the initial phase of our planning, we sat down and used techniques such as mind mapping and narratives to come up with solutions and ideas. While the problems we addressed are initially obvious, we went a step ahead to come up with novel ideas to solve these problems while maintaining the sanctity of the app ecosystem.</p>
-<div class="mm" id="mm"><div class="mmq" id="mmq" role="group" aria-label="Questions from the mind map"></div><svg id="mmSvg" viewBox="-150 -30 1720 790" role="img" aria-label="Mind map connecting Payments and Google Pay"></svg><p class="note" id="mmNote" style="margin:10px 0 0;max-width:none">Hover or tap a word to see what it connects to. Pick a question to follow the idea behind it.</p></div></div>
+<div class="mm" id="mm"><svg id="mmSvg" viewBox="-150 -30 1720 790" role="img" aria-label="Mind map connecting Payments and Google Pay"></svg><p class="note" id="mmNote" style="margin:10px 0 0;max-width:none">Hover or tap a word to see what it connects to.</p></div></div>
 </div></section>
 
 <section class="sec alt"><div class="wrap">
@@ -1252,7 +1252,7 @@ const W={"Payments":[345,374,25],"Google Pay":[1057,431,25],"Internet":[129,221]
 const B=[["Payments","Internet"],["Payments","Money"],["Payments","Bank"],["Payments","Exchange"],["Exchange","Daily occurance"],["Payments","Sharing"],["Payments","Flash"],["Payments","Transfer"],["Payments","Instant"],["Instant","Seconds"],["Payments","Purchasing"],["Purchasing","Google Pay"],["Google Pay","Accessible"],["Google Pay","Personalised"],["Google Pay","World wide"],["World wide","Adaptable"],["Google Pay","Trusted"],["Google Pay","Minimal"],["Google Pay","World wide "],["Google Pay","Payments "],["Google Pay","BHIM"],["Google Pay","Paytm"],["Google Pay","Popular"],["Google Pay","App"],["Google Pay","UPI"]];
 const Y=[["Internet","Accessible",0],["Accessible","Adaptable",1],["Accessible","Bank",-1],["Personalised","Instant",2],["Personalised","Trusted",2],["Personalised","Popular",2],["Payments","Flash",3]];
 const Q=["Since everyone has Internet, can we make use of its features for faster payments?","Can it adapt to situations?","Personalisation makes it more tailored to the user's habits","Can we make it as fast as possible to make a payment?"];
-const svg=$('#mmSvg'),wrap=$('#mm'),qb=$('#mmq');
+const svg=$('#mmSvg'),wrap=$('#mm'),qb=document.createElement('div');
 const pt=k=>{const [x,y]=W[k];return [x,y+14]};
 let g='';
 B.forEach(([a,b])=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);g+=`<line class="ln b" data-a="${a}" data-b="${b}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`});
