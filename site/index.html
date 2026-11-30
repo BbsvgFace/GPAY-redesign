@@ -92,19 +92,26 @@ figcaption{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .hero-sub{font-size:17px;line-height:1.66;color:var(--ink2);max-width:52ch;margin:16px auto 0}
 .dots{display:inline-flex;gap:5px;vertical-align:middle}.dots i{width:8px;height:8px;border-radius:50%}
-.heroimg{max-width:1060px;margin:clamp(28px,4vw,48px) auto 0;position:relative;z-index:2;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -20px rgba(32,33,36,.28),0 0 0 1px var(--line)}
+.heroimg{max-width:1120px;margin:clamp(28px,4vw,48px) auto 0;position:relative;z-index:2;--fv:linear-gradient(180deg,#000 38%,rgba(0,0,0,.35) 72%,transparent 94%);--fh:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-image:var(--fv),var(--fh);-webkit-mask-composite:source-in;mask-image:var(--fv),var(--fh);mask-composite:intersect}
+.heroimg img{display:block;width:100%;height:auto}
 .float{position:absolute;z-index:1;pointer-events:none;will-change:transform;animation:bob 9s ease-in-out infinite alternate}
 .float img{width:100%;height:auto}
 @keyframes bob{0%{transform:translateY(0) rotate(var(--r0,0deg))}100%{transform:translateY(-16px) rotate(calc(var(--r0,0deg) + 6deg))}}
 @media (prefers-reduced-motion:reduce){.float{animation:none}}
 @media(max-width:760px){.hero .float{opacity:.5}.hero .f-hide{display:none}}@media(max-width:600px){.hero .float,.act .float{display:none}}
-.meta-sec{padding:40px 0 0}
-.meta{display:grid;grid-template-columns:.8fr .8fr 2fr 1.1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.meta div{padding:22px 20px 24px 0}
-.meta div+div{padding-left:20px;border-left:1px solid var(--line)}
-.meta small{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:8px}
-.meta b{font-size:14.5px;line-height:1.6;color:var(--ink);font-weight:400;display:block}
-@media(max-width:700px){.meta{grid-template-columns:1fr 1fr}.meta div{padding:16px 14px 16px 0}.meta div+div{padding-left:0;border-left:0}.meta div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}.meta div:nth-child(n+3){border-top:1px solid var(--line)}}
+.meta-sec{padding:0;margin-top:clamp(-56px,-3.5vw,-16px);position:relative;z-index:3}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{padding:22px 22px 26px}
+.meta div:first-child{padding-left:0}.meta div:last-child{padding-right:0}
+.meta div+div{border-left:1px solid var(--line)}
+.meta small{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:10px}
+.meta b{font-size:15px;line-height:1.55;color:var(--ink);font-weight:400;display:block}
+.mpill{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:12px 18px 12px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;transition:border-color .2s,box-shadow .2s,transform .2s}
+.mpill:hover{border-color:var(--gG);box-shadow:0 8px 24px -12px rgba(32,33,36,.25);transform:translateY(-1px)}
+.mpill .mi{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lG);color:var(--dG);display:grid;place-items:center}
+.mpill .mt{flex:1;min-width:0}.mpill .mt b{font-weight:600}
+.mpill .ma{flex:none;color:var(--muted);font-size:17px;transition:transform .2s}.mpill:hover .ma{transform:translate(2px,-2px);color:var(--dG)}
+@media(max-width:760px){.meta{grid-template-columns:1fr 1fr}.meta div{padding:16px 14px 18px}.meta div:nth-child(odd){padding-left:0;border-left:0}.meta div:nth-child(even){padding-right:0}.meta div:nth-child(n+3){border-top:1px solid var(--line)}.mpill{border-radius:20px;align-items:flex-start}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 19px;position:relative;overflow:hidden}
 .stat b{display:block;font-size:clamp(28px,3vw,37px);font-weight:600;letter-spacing:-.022em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--d,var(--ink))}
@@ -476,6 +483,16 @@ blockquote cite{font-style:normal;font-size:13px;color:var(--ink2)}
 .gp .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,16px);background:#e3e3e3;color:#131314;font-size:15px;font-weight:500;padding:12px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:50;width:max-content;max-width:82%;text-align:center}
 .gp .toast.on{opacity:1;transform:translate(-50%,0)}
 .gp .tap{position:relative}
+.gp.nudge .nx::after{content:"";position:absolute;inset:-5px;border-radius:16px;box-shadow:0 0 0 3px #8ab4f8,0 0 18px 4px rgba(138,180,248,.55);pointer-events:none;animation:nudgep 1.4s ease-in-out infinite}
+.gp .bub.nx::after,.gp .bb.nx::after{border-radius:50%}.gp .amchip.nx::after,.gp .pillb.nx::after{border-radius:999px}
+@keyframes nudgep{0%,100%{opacity:.25;transform:scale(.97)}50%{opacity:1;transform:scale(1.02)}}
+.pstart{position:absolute;left:50%;top:-34px;transform:translateX(-50%);z-index:5;white-space:nowrap;font-size:13.5px;font-weight:600;color:#fff;background:var(--blue);padding:8px 14px;border-radius:100px;box-shadow:0 8px 20px rgba(26,115,232,.35);transition:opacity .3s,transform .3s;pointer-events:none}
+.pstart::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--blue)}
+.pstart.gone{opacity:0;transform:translate(-50%,-6px)}
+.sbtn .new{display:inline-block;margin-left:8px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:#e8f0fe;padding:2px 7px;border-radius:100px;vertical-align:1px}
+.ghow{margin-top:10px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.ghow i{width:12px;height:12px;border-radius:4px;box-shadow:0 0 0 2px #8ab4f8;flex:none}
+@media (prefers-reduced-motion:reduce){.gp.nudge .nx::after{animation:none;opacity:1}}
 .gp.show .tap::after{content:"";position:absolute;inset:-4px;border-radius:14px;box-shadow:0 0 0 2px #fbbc04;pointer-events:none;animation:blinkt 1s ease-in-out infinite}
 @keyframes blinkt{50%{opacity:.35}}
 
@@ -801,14 +818,12 @@ footer a{font:500 15px/1 var(--H);text-decoration:none}
 </header>
 <section class="meta-sec"><div class="wrap">
 <div class="meta">
-<div><small>Industry</small><b>FinTech</b></div>
-<div><small>Discipline</small><b>UI/UX</b></div>
-<div><small>Team</small><b>Bhargav Ram, Rakshith Venkatesh, Ravi Bhushan, Rupabrata Bhattacharya</b></div>
-<div><small>Deliverables</small><b>Redesigning UI</b></div>
+<div><small>Role</small><b>Personas and pain-point synthesis, priority mapping, final features and changes</b></div>
+<div><small>Context</small><b>Academic team project, Human Computer Interaction (CS798H), IIT Kanpur</b></div>
+<div><small>Tools</small><b>Figma, FigJam</b></div>
+<div><small>Outcome</small><b>A redesign prototype covering favourites, widgets, group payments and debt recording</b></div>
 </div>
-<p class="note" style="margin:14px 0 0;max-width:none">Google Pay interface redesign for an enhanced user experience · Course project, Human Computer Interaction (CS798H) · Figma, FigJam</p>
-</div>
-
+<a class="mpill" href="#testing"><span class="mi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="mt"><b>About 46% less time</b> to make a payment on the redesign, across three test sessions</span><span class="ma" aria-hidden="true">↗</span></a>
 </div></section>
 
 
@@ -1009,7 +1024,7 @@ footer a{font:500 15px/1 var(--H);text-decoration:none}
 </div>
 <div class="wide"><div class="proto">
 <div class="pside"><h4>Try a task</h4><div class="scn" id="scn"></div></div>
-<div class="pcenter"><div class="pholder" id="pholder"><div class="pwho" id="pwho"></div><div class="gp" id="gp" aria-label="Interactive Google Pay prototype"></div></div></div>
+<div class="pcenter"><div class="pholder" id="pholder"><div class="pwho" id="pwho"></div><div class="pstart" id="pstart">Start here: tap the glowing bubble</div><div class="gp" id="gp" aria-label="Interactive Google Pay prototype"></div></div></div>
 <div class="pside"><h4>What's happening</h4><div class="guide" id="guide" aria-live="polite"></div><button class="swp" id="swp"></button>
 <div class="srv"><div class="row"><b>Bank server busy</b><button class="tg" id="srvT" role="switch" aria-checked="false" aria-label="Bank server busy"></button></div><span>Turn on to make the next payment fail, so you can see the debt and merchant flows.</span></div>
 <div class="ctl"><button class="btn" id="pBack">Back</button><button class="btn" id="pRestart">Restart task</button><button class="btn" id="pShow" aria-pressed="false">Show tap areas</button><button class="btn" id="pLight" aria-pressed="false">Light widgets</button></div>
@@ -1459,6 +1474,13 @@ const G={
 
 /* ---------- engine ---------- */
 let sheet=null;
+let nudgeT=null,touched=false;const pstart=$('#pstart');
+const NX={home:'[data-p=ashok]',search:'[data-p=ashok]',gsettle:'[data-a=gsrem]',psettle:'[data-a=sendReq]',groups:'[data-to=gchat]'};
+function nudge(){clearTimeout(nudgeT);ph.classList.remove('nudge');ph.querySelectorAll('.nx').forEach(e=>e.classList.remove('nx'));
+ let sel=NX[route];if(route==='amount'){sel=sheet==='bank'?'[data-a=toPin]':sheet==='fail'?'[data-to=receipt]':st.amt?'[data-a=toBank]':(st.pay&&st.pay.to==='canteen'?'[data-v="25"]':st.busy?'[data-v="1200"]':'[data-v="1000"]')}
+ if(route==='pin')sel='[data-a=pin][data-k="5"]';
+ const el=(sel&&ph.querySelector(sel))||ph.querySelector('.tap');if(el){el.classList.add('nx');if(getComputedStyle(el).position==='static')el.style.position='relative'}
+ nudgeT=setTimeout(()=>ph.classList.add('nudge'),touched?3200:900)}
 function paint(dir){clearTimeout(timer);const key=route;let html;
  if(route==='amount')html=R.amount(sheet);else if(route==='gchat')html=R.gchat();else html=R[route]();
  const dk=route==='pin';
@@ -1466,8 +1488,8 @@ function paint(dir){clearTimeout(timer);const key=route;let html;
  ph.classList.toggle('lightw',route==='widgets'&&st.light);
  let gk=route;if(route==='amount'&&sheet)gk=sheet==='bank'?'bank':sheet==='proc'?'proc':'fail';if(route==='gchat'&&st.tab==='bcast')gk='bcast';
  if(route==='receipt'&&st.pay.failed)gk=P[st.pay.to]&&P[st.pay.to].merchant?'receiptShop':st.debt?'receipt':'receiptFail';
- const g=G[gk]||['',''];guide.innerHTML=`<small>${g[0]}</small><p>${g[1]}</p>${g[2]?`<div class="why">${g[2]}</div>`:''}`;
- whoEl.innerHTML=st.who==='ashok'?`Now on <b>Ashok's</b> phone`:'';
+ const g=G[gk]||['',''];guide.innerHTML=`<small>${g[0]}</small><p>${g[1]}</p><div class="ghow"><i></i>Not sure where to tap? Wait a moment and the next step glows.</div>${g[2]?`<div class="why">${g[2]}</div>`:''}`;
+ nudge();whoEl.innerHTML=st.who==='ashok'?`Now on <b>Ashok's</b> phone`:'';
  const showSwap=(route==='chat'&&st.debt&&st.debt.status==='pe')||(route==='rchat'&&st.debt.status!=='pe');
  swp.classList.toggle('on',!!showSwap);swp.textContent=route==='rchat'?"← Back to Ravi's phone":"Switch to Ashok's phone →";
  if(route==='pin'&&(st.pin||'').length===4)timer=setTimeout(()=>{st.pin='';if(st.pay.kind==='p2p'){route='amount';sheet='proc';paint()}else{route='success';paint('u')}},450);
@@ -1487,7 +1509,7 @@ function afterSuccess(){clearTimeout(timer);const p=st.pay;
  const tgt={bcast:'gchat',owe:p.to==='swathi'?'gchat':'gsettle',op:'opchat'}[p.kind];stack=[['home',null],['groups',null]];route=tgt;sheet=null;paint('b');setTimeout(()=>toast(p.kind==='bcast'?`Paid ${p.n} people`:`Settled with ${p.label}`),350)}
 function payFlow(o){st.pay=Object.assign({failed:false},o);st.pin='';go('pin','u')}
 
-ph.addEventListener('click',e=>{const b=e.target.closest('[data-a]');
+ph.addEventListener('click',e=>{touched=true;pstart.classList.add('gone');ph.classList.remove('nudge');const b=e.target.closest('[data-a]');
  if(!b){ph.classList.add('show');clearTimeout(ph._t);ph._t=setTimeout(()=>ph.classList.remove('show'),900);if(route==='success')afterSuccess();return}
  const a=b.dataset.a,d=b.dataset;
  switch(a){
@@ -1544,7 +1566,7 @@ const SCN=[["pay","Pay a favourite","Bubble to amount to paid, with the amount s
 ["pending","Remind people who owe you","Pick who to nudge from Pending.","#fdd663",()=>{go2('pending',[['home',null]])}],
 ["widget","Start from the home screen","Pay from a widget without opening the app.","#81c995",()=>{go2('widgets')}]];
 function go2(r,stk=[]){clearTimeout(timer);route=r;sheet=null;stack=stk.slice();paint('u')}
-const scn=$('#scn');scn.innerHTML=SCN.map((s,i)=>`<button class="sbtn${i?'':' on'}" data-s="${s[0]}" style="--c:${s[3]}"><i>${i+1}</i><span><b>${s[1]}</b><span>${s[2]}</span></span></button>`).join('');
+const scn=$('#scn');scn.innerHTML=SCN.map((s,i)=>`<button class="sbtn${i?'':' on'}" data-s="${s[0]}" style="--c:${s[3]}"><i>${i+1}</i><span><b>${s[1]}${i?'':'<em class="new">Start here</em>'}</b><span>${s[2]}</span></span></button>`).join('');
 function start(k){const s=SCN.find(x=>x[0]===k)||SCN[0];run=s;const light=st.light;st=S0();st.light=light;$$('.sbtn').forEach(b=>b.classList.toggle('on',b.dataset.s===s[0]));s[4]();srvT.setAttribute('aria-checked',st.busy)}
 scn.onclick=e=>{const b=e.target.closest('.sbtn');if(b)start(b.dataset.s)};
 srvT.onclick=()=>{st.busy=!st.busy;srvT.setAttribute('aria-checked',st.busy)};
