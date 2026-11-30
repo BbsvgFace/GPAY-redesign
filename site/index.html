@@ -114,9 +114,15 @@ figcaption{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
 @media(max-width:700px){.ratrow{grid-template-columns:1fr;gap:8px;padding:20px 0}}
 .mrow{display:flex;gap:12px;align-items:stretch;margin-top:22px}
 .mrow .mpill{flex:1;margin:0}
-.mjump{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s}
-.mjump:hover{transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(14,16,20,.5)}
-.mjump span{transition:transform .2s}.mjump:hover span{transform:translateY(2px)}
+.mjump{position:relative;isolation:isolate;overflow:hidden;flex:none;display:inline-flex;align-items:center;gap:10px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.mjump::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1a73e8,#4285f4 50%,#1a73e8);background-size:200% 100%;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mjump span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.14);transition:background .3s}
+.mjump:hover,.mjump:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(66,133,244,.55)}
+.mjump:hover::before,.mjump:focus-visible::before{transform:scaleX(1);animation:mjflow 3s linear infinite}
+.mjump:hover span,.mjump:focus-visible span{background:rgba(255,255,255,.28);animation:mjbob .9s ease-in-out infinite}
+@keyframes mjflow{to{background-position:200% 0}}
+@keyframes mjbob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.mjump:hover::before,.mjump:hover span{animation:none}}
 @media(max-width:760px){.mrow{flex-direction:column}.mjump{justify-content:center;padding:14px 24px}}
 .mpill{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:12px 18px 12px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;transition:border-color .2s,box-shadow .2s,transform .2s}
 .mpill:hover{border-color:var(--gG);box-shadow:0 8px 24px -12px rgba(32,33,36,.25);transform:translateY(-1px)}
