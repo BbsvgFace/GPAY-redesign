@@ -106,6 +106,12 @@ figcaption{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
 .meta div+div{border-left:1px solid var(--line)}
 .meta small{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:10px}
 .meta b{font-size:15px;line-height:1.55;color:var(--ink);font-weight:400;display:block}
+.ratrows{margin-top:48px}.ratrows h3{margin-bottom:14px}
+.ratrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;padding:24px 0;border-top:1px solid var(--line)}
+.ratrow:last-child{border-bottom:1px solid var(--line)}
+.ratrow small{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:8px}
+.ratrow h4{margin:0}.ratrow p{margin:0}
+@media(max-width:700px){.ratrow{grid-template-columns:1fr;gap:8px;padding:20px 0}}
 .mpill{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:12px 18px 12px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;transition:border-color .2s,box-shadow .2s,transform .2s}
 .mpill:hover{border-color:var(--gG);box-shadow:0 8px 24px -12px rgba(32,33,36,.25);transform:translateY(-1px)}
 .mpill .mi{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lG);color:var(--dG);display:grid;place-items:center}
@@ -993,9 +999,11 @@ footer a{font:500 15px/1 var(--H);text-decoration:none}
 <div class="card"><img src="a/iter_nav.webp" width="680" height="280" alt="Four navigation bar variants with a raised scan button" loading="lazy"><h4 style="margin-top:14px">Navigation bar</h4><p style="margin:4px 0 0;font-size:14.5px">We focused on how we can change the navbar and make it exactly how our surveys and interviews wanted it to be.</p></div>
 </div>
 <div class="card" style="margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center"><div><h4>Favourites</h4><p style="margin:4px 0 0;font-size:14.5px">We tried to make the favourite icons as organic as possible, but along the grids used in GPay.</p></div><img src="a/iter_favs.webp" width="500" height="550" alt="Bubble cluster explorations for favourites" loading="lazy"></div>
-<div class="grid2" style="margin-top:44px">
-<div><h3 style="margin-bottom:10px">Tool rationale</h3><h4 style="margin-bottom:4px">Figma</h4><p>Figma is a software which excels at creating high fidelity prototypes while collaborating with others. We decided to use Figma to create this prototype so that we can collaborate across our systems. Additionally we also used it so that we could make high fidelity prototypes with the advanced tools in the software to create interactive prototypes for our redesign.</p></div>
-<div><h3 style="margin-bottom:10px">Design rationale</h3><h4 style="margin-bottom:4px">Why high fidelity screens?</h4><p>We designed our high fidelity screens on Figma with prototyping because we wanted our design to be close to the original design. This way we can get much more fruitful results during our tests which were meant to improve the speed and efficiency of transactions.</p><h4 style="margin-bottom:4px">Design system and visual design</h4><p>We used the design system already existing in the Google Pay ecosystem. This was chosen due the fact that Google Pay is a widely used app. Changing anything related to its existing core features and design would confuse the user, and it might also not be practical in a realistic scenario if one is redesigning for Google Pay.</p></div>
+<div class="ratrows">
+<h3>Tool and design rationale</h3>
+<div class="ratrow"><div><small>Tool rationale</small><h4>Figma</h4></div><p>Figma is a software which excels at creating high fidelity prototypes while collaborating with others. We decided to use Figma to create this prototype so that we can collaborate across our systems. Additionally we also used it so that we could make high fidelity prototypes with the advanced tools in the software to create interactive prototypes for our redesign.</p></div>
+<div class="ratrow"><div><small>Design rationale</small><h4>Why high fidelity screens?</h4></div><p>We designed our high fidelity screens on Figma with prototyping because we wanted our design to be close to the original design. This way we can get much more fruitful results during our tests which were meant to improve the speed and efficiency of transactions.</p></div>
+<div class="ratrow"><div><small>Design rationale</small><h4>Design system and visual design</h4></div><p>We used the design system already existing in the Google Pay ecosystem. This was chosen due the fact that Google Pay is a widely used app. Changing anything related to its existing core features and design would confuse the user, and it might also not be practical in a realistic scenario if one is redesigning for Google Pay.</p></div>
 </div>
 </div></section>
 
