@@ -25,3 +25,13 @@ Four parts, each opening with a coloured band (blue, red, yellow, green):
 - The interactive prototype is coded in HTML/CSS/JS from the final Figma screens (not screenshots). Eight tasks; a "Bank server busy" switch drives the failed-payment, record-as-debt and merchant flows.
 - Everything is in one `index.html` with no build step and no external scripts; only Google Fonts load from outside.
 - Source content comes from the Figma files *Gpay* (Final Presentation and Prototype/Final Screens pages), *GPAY PRESENTATION* and the *Gpay IA* board.
+
+## Framer
+
+`framer/GpayCaseStudy.tsx` is the same page as a Framer code component, used on bhargavramch.com/a-look-at-gpay. It is generated from `site/index.html`:
+
+```
+python3 tools/build_framer.py
+```
+
+The script scopes the CSS to `.gpc-in`, turns width media queries into container queries, leaves out the page's own nav and footer (the Framer ones take over), and points images at copies uploaded to Framer (`tools/framer_assets.json`). Re-upload any new or changed image and add it to that map before rebuilding.
